@@ -426,15 +426,6 @@ Dans `Views/Shared/_Layout.cshtml`, transforme le `<span>Bonjour, ...</span>` en
 
 `UserManager.GetUserId(User)` récupère l'id du user courant plus proprement que `FindFirstValue(ClaimTypes.NameIdentifier)`.
 
----
-
-## 14.5 Tester
-
-1. Connecté avec un compte user → clique sur "Bonjour, ..." → page Details.
-2. Sur ta propre page Details → boutons Edit et Delete visibles.
-3. Va sur `/User/Details/{id d'un autre user}` → pas de boutons Edit/Delete.
-4. `/User/Edit/{id d'un autre user}` → AccessDenied (côté serveur).
-5. Avec l'admin : accès à toutes les pages, select pour changer le rôle.
 
 ---
 
@@ -450,18 +441,22 @@ Dans `Views/Shared/_Layout.cshtml`, transforme le `<span>Bonjour, ...</span>` en
 
 ---
 
-## 🎉 Bravo !
+# Role Admin
 
-Tu as terminé le projet. Récapitulatif de ce que tu as appris :
+- Pour ajouter et affecter le role admin executer cette requette dans ssms : 
 
-- Structure d'une application ASP.NET Core MVC.
-- Entity Framework Core avec code-first, Fluent API, migrations.
-- Repository Pattern + injection de dépendances.
-- DTOs pour isoler les entités BDD des formulaires.
-- ASP.NET Core Identity (`UserManager`, `SignInManager`, `RoleManager`).
-- Authentification par cookie, `[Authorize]`, `[ValidateAntiForgeryToken]`.
-- Autorisation fine "propriétaire ou admin".
-- Gestion des rôles (création, affectation, retrait).
-- Bonnes pratiques sécurité : POST pour modifier l'état, contrôle serveur (pas uniquement UI), pas d'over-posting grâce aux DTOs.
+````sql
+-- Créer le rôle
+INSERT INTO AspNetRoles (Id, Name, NormalizedName)
+VALUES (NEWID(), 'Admin', 'ADMIN');
 
-À toi d'aller plus loin : changement de mot de passe, upload d'image, pagination de la liste des jeux, recherche, API JSON, tests unitaires avec xUnit et Moq… 🚀
+INSERT INTO AspNetRoles (Id, Name, NormalizedName)
+VALUES (NEWID(), 'User', 'USER');
+
+-- L'assigner (remplace les IDs)
+-- remplacer l'email !
+INSERT INTO AspNetUserRoles (UserId, RoleId)
+SELECT u.Id, r.Id
+FROM AspNetUsers u, AspNetRoles r
+WHERE u.Email = 'admin@mail.com'
+```

@@ -21,7 +21,7 @@ namespace GamesApp.Controllers
         }
 
 
-        // POST: /Account/Register
+        // POST: /Auth/Register
         [HttpPost]
         // Cette data annotation permet de 
         [ValidateAntiForgeryToken]
@@ -59,7 +59,7 @@ namespace GamesApp.Controllers
         }
 
         // ================== CONNEXION ==================
-        // GET: /Account/Login
+        // GET: /Auth/Login
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
         {
@@ -69,7 +69,7 @@ namespace GamesApp.Controllers
             return View(new LoginRequest());
         }
 
-        // POST: /Account/Login
+        // POST: /Auth/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginRequest model, string? returnUrl = null)
@@ -90,7 +90,7 @@ namespace GamesApp.Controllers
 
             if (result.Succeeded)
             {
-                // CONNEXION RÉUSSIE : Crée un cookie d'authentification
+                // CONNEXION RÉUSSIE
                 return RedirectToAction("Index","Game");
             }
 
@@ -106,9 +106,10 @@ namespace GamesApp.Controllers
             return View(model);
         }
 
-        // ================== DÉCONNEXION ==================
 
-        // POST: /Account/Logout
+
+        // ================== DÉCONNEXION ==================
+        // POST: /Auth/Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -117,15 +118,6 @@ namespace GamesApp.Controllers
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Game");
         }
-
-        // ================== ACCÈS REFUSÉ ==================
-
-        /// <summary>
-        /// Page affichée quand l'utilisateur n'a pas les droits d'accès
-        /// GET: /Account/AccessDenied
-        /// </summary>
-        [HttpGet]
-        public IActionResult AccessDenied() => View();
 
     }
 }

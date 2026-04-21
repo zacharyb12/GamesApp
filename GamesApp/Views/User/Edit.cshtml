@@ -30,9 +30,13 @@
         var roles = ViewData["AllRoles"] as IEnumerable<string> ?? new List<string>();
         <div class="p-2 m-3">
             <label asp-for="Role" class="form-label"></label>
-            <select asp-for="Role" class="form-control w-50 mx-auto" asp-items="new Microsoft.AspNetCore.Mvc.Rendering.SelectList(roles)">
+            <select asp-for="Role" class="form-control w-50 mx-auto">
                 <option value="">-- Aucun --</option>
-            </select>
+                    @foreach(string s in roles)
+                        {
+                            <option value="@s">@s</option>
+                        }
+                    </select>
             <span asp-validation-for="Role" class="text-danger"></span>
         </div>
     }
