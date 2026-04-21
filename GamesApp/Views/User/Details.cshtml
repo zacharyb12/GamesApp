@@ -1,0 +1,51 @@
+@using System.Security.Claims
+@model GamesApp.Models.UserModels.User
+
+<h2 class="text-center mt-5 mb-5">Profil de @Model.Prenom @Model.Nom</h2>
+
+<div class="card w-50 mx-auto mt-4 p-3">
+    <div class="d-flex">
+        <div>
+            <p class="fw-bold ms-3 me-5">Prénom :</p>
+            <p class="fw-bold ms-3 me-5">Nom :</p>
+            <p class="fw-bold ms-3 me-5">Email :</p>
+            <p class="fw-bold ms-3 me-5">Inscrit le :</p>
+            <p class="fw-bold ms-3 me-5">Nb de jeux :</p>
+        </div>
+        <div>
+            <p>@Model.Prenom</p>
+            <p>@Model.Nom</p>
+            <p>@Model.Email</p>
+            <p>@Model.CreatedAt.ToShortDateString()</p>
+            <p>@Model.MyGames.Count</p>
+        </div>
+    </div>
+
+    @{
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        bool canEdit = Model.Id == currentUserId || User.IsInRole("Admin");
+    }
+
+    @if (canEdit)
+    {
+        <div class="d-flex justify-content-evenly mb-3">
+            <a asp-controller="User" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary w-25">Edit</a>
+            <a asp-controller="User" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger w-25">Delete</a>
+        </div>
+    }
+</div>
+
+@if (Model.MyGames.Any())
+{
+    <h3 class="text-center mt-5 mb-3">Ses jeux</h3>
+    <div>
+        @foreach (GamesApp.Models.GameModels.Game g in Model.MyGames)
+        {
+            <div class="card w-75 mx-auto rounded shadow p-3 text-center m-2">
+                <h5>@g.Name</h5>
+                <p>@g.Description</p>
+                <a asp-controller="Game" asp-action="Details" asp-route-id="@g.Id" class="btn btn-outline-primary w-25 mx-auto">Details</a>
+            </div>
+        }
+    </div>
+}

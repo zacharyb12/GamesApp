@@ -1,0 +1,29 @@
+@model GamesApp.Models.UserModels.User
+
+<h2 class="text-center mt-5 mb-5">Supprimer @Model.Prenom @Model.Nom ?</h2>
+
+<div class="card w-50 mx-auto p-3">
+    <h4 class="text-center">Confirmation de suppression</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Prénom</dt>
+        <dd class="col-sm-9">@Model.Prenom</dd>
+
+        <dt class="col-sm-3">Nom</dt>
+        <dd class="col-sm-9">@Model.Nom</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Inscrit le</dt>
+        <dd class="col-sm-9">@Model.CreatedAt.ToShortDateString()</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="d-flex justify-content-evenly mb-3">
+            <input type="submit" value="Delete" class="btn btn-outline-danger w-25" />
+            <a asp-controller="User" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary w-25">Annuler</a>
+        </div>
+    </form>
+</div>

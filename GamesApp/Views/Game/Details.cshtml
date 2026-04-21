@@ -1,0 +1,33 @@
+﻿@using GamesApp.Models.UserModels
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<User> SignInManager
+@inject UserManager<User> UserManager
+@model GamesApp.Models.GameModels.Game
+
+    <h2 class="text-center mt-5 mb-5">@Model.Name</h2>
+<div class="container p-5">
+    <div class="m-auto text-center">
+        <img src="@Model.ImageUrl" alt="@Model.Name" width="800" class="rounded"/>
+    </div>
+
+    <div class="card w-50 mx-auto mt-4 p-3">
+        <div class="d-flex">
+            <div>
+                <p class="fw-bold ms-3 me-5">Description :</p>
+                <p class="fw-bold ms-3 me-5">Editeur :</p>
+                <p class="fw-bold ms-3 me-5">€</p>
+                <p class="fw-bold ms-3 me-5">Stock :</p>
+            </div>
+            <div class="">
+                <p> @Model.Description</p>
+                <p>@Model.Editor</p>
+                <p>@Model.Price</p>
+                <p>@Model.Quantity</p>
+            </div>
+        </div>
+        @if (SignInManager.IsSignedIn(User))
+        {
+            <a asp-controller="Game" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary mx-auto mb-3">Edit</a>    
+        }
+    </div>
+</div>

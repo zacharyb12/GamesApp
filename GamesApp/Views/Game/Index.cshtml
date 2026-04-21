@@ -1,0 +1,22 @@
+﻿@model IEnumerable<GamesApp.Models.GameModels.Game>
+
+<h2 class="text-center mt-5 mb-5">Les Jeux</h2>
+
+<div>
+    @foreach (GamesApp.Models.GameModels.Game g in Model)
+    {
+        <div class="d-flex">
+            <div class="card w-75 rounded shadow p-3 text-center m-2">
+                <h5>@g.Name</h5>
+                <p>@g.Description</p>
+                <p>Editeur : @g.Editor</p>
+                <p>Date de sortie : @g.CreatedAt</p>
+                <p>Stock : @g.Quantity</p>
+                <p>@g.Price €</p>
+                <p>@g.Id</p>
+                <a asp-controller="Game" asp-action="Details" asp-route-id="@g.Id" class="btn btn-outline-primary">Details</a>
+            </div>
+            <img src="@g.ImageUrl" alt="@g.Name" width="400" class="rounded m-2"/>
+        </div>
+    }
+</div>
